@@ -362,3 +362,24 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
 - **Why:** "stock correct" (D33): a vendor must be able to explain every figure, and an online order must never
   take an item already sold over the counter or to another buyer. Detail: `kheengz-laravel/docs/stock.md`.
 
+### D38. How a shop's look and the storefront behave (settled while building Phase 1 step 4)
+- **Decision:**
+  - A shop's look is a logo, a banner, a main and an accent colour, a font pair (4), a corner style (3) and a
+    tagline. Anything left empty falls back to its shop type's palette, so a new shop already looks finished.
+  - The main colour must be readable on white (WCAG 4.5 to 1); a lighter one is refused with the ratio and a
+    request for a darker shade. The accent is not checked: the storefront puts black or white text on it,
+    whichever reads better.
+  - The homepage is a list of blocks of fixed kinds (Hero, Shop sections, Products, Promo banner, Our story,
+    Visit us, WhatsApp, Questions), at most 12, ordered with Up and Down. Hero, Visit us and WhatsApp appear
+    once. A new shop starts with Hero, Shop by section, New in and Visit us. A block with nothing to show is left
+    out of the page.
+  - One rule decides what is on sale: an Active product, not taken down, in an Active shop of an Approved
+    vendor (debt hiding joins with step 6). A shop not selling, a product not on sale and an unknown address
+    are the same 404.
+  - Buyers are told In stock, Few left (with how many) or Sold out, never the exact count above the low-stock
+    line.
+  - The vendor previews their shop's page as buyers will see it before it opens, from the same code.
+- **Why:** D19 asks for shops that look like themselves without vendors writing code; fixed block kinds keep
+  every page fast, safe and readable on a phone, and the contrast check keeps a vendor's colour from hiding
+  prices. Detail: `kheengz-laravel/docs/storefront.md`.
+
