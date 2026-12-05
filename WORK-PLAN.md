@@ -8,7 +8,7 @@ Phases build in dependency order. Decisions are in [docs/decisions.md](docs/deci
 | Phase | What ships | Status |
 | --- | --- | --- |
 | **0. Foundation** | Workspace; Laravel 13 API and Next.js 16 app from the official installers; core packages installed and published; GiftNest foundation copied (ULIDs, audit trail, enums, serial counters, OTP, queues, Reverb, roles, dashboard shell, standard table, e2e) | done (15 Nov 2026) |
-| **1. MVP** | Shop types, brand, homepage sections and `<shop>.kheengz.com` (D19); product video and TikTok links (D20); share sheet, link previews, status cards, QR posters, source-tagged links (D21); shop profile and brand tokens; vendors with their payout number or bank account; categories; products, variants, photos; stock per location; storefront (home, category, search, product, cart, Buy now, one-page checkout); MarzPay and OlyCash (buyer picks) + pay on delivery; order tracking by phone; orders split per vendor; vendor delivery areas and riders; instant payouts with fees taken from the vendor's share (D22); what vendors owe from pay on delivery, and hiding unpaid shops (D14); SMS; admin and vendor dashboards | **in progress**: steps 1 to 3 of 7 done (23 Nov 2026); see the Phase 1 checklist |
+| **1. MVP** | Shop types, brand, homepage sections and `<shop>.kheengz.com` (D19); product video and TikTok links (D20); share sheet, link previews, status cards, QR posters, source-tagged links (D21); shop profile and brand tokens; vendors with their payout number or bank account; categories; products, variants, photos; stock per location; storefront (home, category, search, product, cart, Buy now, one-page checkout); MarzPay and OlyCash (buyer picks) + pay on delivery; order tracking by phone; orders split per vendor; vendor delivery areas and riders; instant payouts with fees taken from the vendor's share (D22); what vendors owe from pay on delivery, and hiding unpaid shops (D14); SMS; admin and vendor dashboards | **in progress**: steps 1 to 4 of 7 done (5 Dec 2026); see the Phase 1 checklist |
 | **2. Grow** | Promo video maker, catalogue feeds, shoppable reels, own domains, resellers, AI listing from a photo (plan-shop-identity-and-marketing.md); coupons, reviews, wishlist, Meilisearch, vendor plans, card payments, returns, WhatsApp order button, pickup points | |
 | **3. Mobile and scale** | Expo app (buyer, then vendor); hosted multi-shop (tenancy); suppliers and purchase orders; same product from several vendors | |
 
@@ -71,11 +71,18 @@ Each step ships with its screens, tests and docs before the next starts.
       (`kheengz-laravel/docs/stock.md`, D37). Web: each product's Stock card with history, stock settings per
       variant, a stock column on products, each shop's Stock page (running low, none free). Tests: 121 Pest,
       19 Playwright.
-- [ ] **4. Shop look** and homepage sections; the storefront pages
+- [x] **4. Shop look** (5 Dec 2026). API: each shop's look (logo, banner, two colours with the main one readable
+      on white, fonts, corners, tagline, the shop type's palette by default) and homepage blocks of fixed kinds,
+      ordered with Up and Down; one on-sale rule behind the public storefront (home, categories with counted
+      filters, search, a shop's page, sections, products, a product page with stock told as a state); the
+      vendor's preview (`kheengz-laravel/docs/storefront.md`, D38). Web: the marketplace and shop pages, each shop
+      in its own colours, fonts and corners, at `<shop>.kheengz.com` through the proxy; the product page with
+      variants, price breaks, stock, sharing and Order on WhatsApp until checkout; the Look page and preview
+      (`kheengz-nextjs/docs/storefront.md`). Tests: 141 Pest, 20 Playwright.
 - [ ] **5. Orders**: buyers, addresses, delivery areas, riders; orders, shop orders, items, status changes
 - [ ] **6. Money**: shop payment methods, payments, payouts, the shop ledger, debt and hiding
 - [ ] **7. Counter sales**; SMS; product video and TikTok links
 
 ## Still to settle (bloodykheeng)
 
-Nothing open. Everything is in `docs/decisions.md` (D1-D37).
+Nothing open. Everything is in `docs/decisions.md` (D1-D38).
