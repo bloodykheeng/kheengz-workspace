@@ -1,0 +1,42 @@
+# Lessons learnt on Kheengz
+
+What went wrong while building Kheengz, how it was found, and the rule now. Read it before a step starts; add to
+it the day a lesson is learnt. Rules that hold for every project also go into coding-notes.
+
+## Tests on SQLite, production on MySQL
+
+The API's tests run on SQLite in memory: fast, nothing to set up. Production runs MySQL 8. Twice the suite was
+green while the app was broken on MySQL.
+
+| Date | What happened | How it was found | Why SQLite passed |
+| --- | --- | --- | --- |
+| 5 Dec 2026 | Moving a homepage block failed: `Unknown column 'name'`. `HasSortOrder` broke ties by `name`, and `shop_home_sections` has none. | The vendor journey in the browser (Playwright on the dev API, which is MySQL) | SQLite reads a double-quoted unknown column as a string, so `order by "name"` sorted by a constant |
+| 7 Dec 2026 | The stock movements list came back oldest first inside a newest-first list; seven paged lists had no tie-break, so a row could also show on two pages while another never showed. | The first full run of the suite on MySQL | SQLite happened to return rows written in the same second in the order they were written |
+
+Also on 5 Dec 2026: SQLite's `LIKE` ignores a backslash escape unless the query says `ESCAPE`, so a search for
+`50%` matched everything. `App\Support\Like` writes the escape character out for both databases.
+
+**The rules now:**
+
+1. **Run the suite on MySQL before a step is committed:** `composer test:mysql` (setup in
+   `kheengz-laravel/docs/environment-setup.md`). SQLite stays for the quick loop while working.
+2. **A rule that lives only in prose drifts; make it a test.** The tie-break rule was already in
+   `kheengz-laravel/docs/list-sorting-3-state.md` (copied from SDS) but its test was not copied, and seven lists
+   missed it. `tests/Feature/Api/ListSortStabilityTest.php` now checks every list; `SortOrderTest` checks every
+   ordered table has the column its ties are broken by.
+3. **When copying a pattern from another project, copy its guard test with it,** not only its code and doc.
+4. **Every list ends on its key, descending** (`->orderBy('id', 'desc')` after `defaultSort`), and every
+   storefront order ends on `products.id`. A ULID is a millisecond copy of the timestamp that tied, so it also
+   keeps the true order inside one second.
+
+## Smaller ones
+
+| Lesson | Rule now |
+| --- | --- |
+| The e2e cleanup failed on a `restrict` foreign key after homepage blocks were added | A new table under a shop is added to `CleanupE2eAccounts` in the same change |
+| A Playwright label matched two fields ("Question 1" and "Remove question 1") | `getByLabel(..., { exact: true })` when labels share words |
+| Next's `PageError` was used for an empty result | Error components are for error boundaries; an empty result is an `EmptyState` |
+| MaxMind's free database turned out to be for internal use only | Read a service's licence page before calling it free |
+| Work started on `main` | Every repo works on `farouk`; `main` keeps only the first commits |
+| A production build run on a machine refused every photo (`400`: "url" parameter is not allowed) and could not sign in | Next's image optimizer refuses private addresses in any build, so `next.config.ts` serves photos as they are when the API is on one; `.env.production` is empty on a machine, so a local production run loads `.env.development` first (`docs/e2e-testing.md`) |
+| `next dev` streams every page, so a missing shop's real 404 and the cache refreshes only show in a production build | Before a step is committed, the e2e suite also runs against `next build && next start` with `E2E_PRODUCTION=1` |

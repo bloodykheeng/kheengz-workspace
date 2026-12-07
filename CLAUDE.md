@@ -3,7 +3,8 @@
 Multi-root workspace for **Kheengz**, bloodykheeng's own commerce platform: one codebase sold as a **single vendor
 shop** or a **multi-vendor marketplace**. First client: Fahim (Home Nest), who sells plastics and delivers by boda.
 Setup and run: [README.md](README.md). Phases and the current checklist: [WORK-PLAN.md](WORK-PLAN.md). What is
-settled and why: [docs/decisions.md](docs/decisions.md) (read it before proposing anything it covers). Research
+settled and why: [docs/decisions.md](docs/decisions.md) (read it before proposing anything it covers). What went
+wrong and the rule now: [docs/lessons.md](docs/lessons.md) (read it before a step starts). Research
 behind it: [docs/brainstorm/](docs/brainstorm/README.md).
 
 | Folder | Stack |
@@ -59,7 +60,8 @@ Next, every list paged (5 per page) with state in the URL, every write confirmed
 
 ## Verify
 
-- BE: `cd kheengz-laravel && vendor/bin/pint --dirty --format agent && vendor/bin/phpstan analyse && php artisan test --compact`
+- BE: `cd kheengz-laravel && vendor/bin/pint --dirty --format agent && vendor/bin/phpstan analyse && php artisan test --compact`;
+  before committing a step also `composer test:mysql` (the same suite on MySQL, as production runs)
 - FE: `cd kheengz-nextjs && npx tsc --noEmit -p tsconfig.json && npx eslint app components lib services hooks`
 
 ## Working here

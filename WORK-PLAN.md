@@ -79,10 +79,13 @@ Each step ships with its screens, tests and docs before the next starts.
       in its own colours, fonts and corners, at `<shop>.kheengz.com` through the proxy; the product page with
       variants, price breaks, stock, sharing and Order on WhatsApp until checkout; the Look page and preview
       (`kheengz-nextjs/docs/storefront.md`). Tests: 141 Pest, 20 Playwright.
+      Then (7 Dec 2026): Next.js 16.5.0; pages cached until the API says they changed and real 404s for shops and
+      products (D39); every list ends on its id and the suite runs on MySQL too (`docs/lessons.md`); a demo shop
+      seeder. Tests: 148 Pest, 21 Playwright on a production build.
 - [ ] **5. Orders**: buyers, addresses, delivery areas, riders; orders, shop orders, items, status changes
 - [ ] **6. Money**: shop payment methods, payments, payouts, the shop ledger, debt and hiding
 - [ ] **7. Counter sales**; SMS; product video and TikTok links
 
 ## Still to settle (bloodykheeng)
 
-Nothing open. Everything is in `docs/decisions.md` (D1-D38).
+Nothing open. Everything is in `docs/decisions.md` (D1-D39).

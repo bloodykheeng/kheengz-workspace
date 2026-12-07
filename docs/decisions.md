@@ -383,3 +383,21 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   every page fast, safe and readable on a phone, and the contrast check keeps a vendor's colour from hiding
   prices. Detail: `kheengz-laravel/docs/storefront.md`.
 
+
+### D39. Storefront pages: cached until the API says they changed, and real 404s (7 Dec 2026)
+- **Decision:**
+  - Storefront pages are cached on the Next server and refreshed **when the API says they changed**: once a change
+    buyers see is committed, the API posts the shop's tags to the web app, which marks those pages stale
+    (`revalidateTag(tag, "max")`: the next visitor gets the old page once while the new one is built). A timed
+    refresh of 15 minutes stays as the fallback for a call that never arrived.
+  - A shop's homepage and a product page are **static pages built at their first visit**, so an address with no
+    shop or product answers a real **404**, not a 200 marked `noindex`. Lists that take sort and page from the
+    address (categories, search, a shop's sections) still stream and answer an unknown name with the not-found page
+    and `noindex`.
+  - Next.js is on **16.5.0**; the security release announced for 15 Dec 2026 is taken when it ships.
+- **Why:** bloodykheeng asked for the industry's standard for shop pages. It is the same in Next's own guides,
+  Vercel Commerce (Shopify webhooks to `revalidateTag`) and the Platforms starter: cache long, refresh from the
+  source of the data, keep a timed fallback, and answer a missing page 404 before anything streams (Next's
+  streaming guide: the status leaves with the first byte). Checkout still checks prices and stock on the API, so
+  a cached page can never sell what is gone. Detail: kheengz-nextjs `docs/storefront.md` and kheengz-laravel
+  `docs/storefront.md`, "Fresh after a change".
