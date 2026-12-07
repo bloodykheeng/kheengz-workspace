@@ -401,3 +401,20 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   streaming guide: the status leaves with the first byte). Checkout still checks prices and stock on the API, so
   a cached page can never sell what is gone. Detail: kheengz-nextjs `docs/storefront.md` and kheengz-laravel
   `docs/storefront.md`, "Fresh after a change".
+
+### D40. Orders: the buyer's phone confirmed once, one list of areas, 24 hours to confirm (7 Dec 2026)
+- **Decision:**
+  - Before the **first order from a phone**, the buyer enters a 6-digit code sent to it by SMS; that browser is then
+    trusted for 90 days. The confirmed phone is what tracking and the account offered later rely on.
+  - **Kheengz keeps one list of delivery areas** (the Admin's, seeded with Kampala's divisions and suburbs, then
+    towns). Each shop ticks the areas it delivers to, with its fee, usual time, and whether pay on delivery is
+    allowed there and up to what order value. The buyer picks one area at checkout and every shop in the cart
+    prices it.
+  - **A shop has 24 hours to confirm its part of an order.** It is reminded at 2 hours; unconfirmed at 24, that
+    part is cancelled, its stock released and the buyer told by SMS. The buyer can cancel a part until the shop
+    confirms it.
+  - Step 5 takes **pay on delivery**; Mobile Money and card arrive with step 6 (D34's split per shop then applies).
+- **Why:** bloodykheeng chose each on 7 Dec 2026 from the options researched: a code at checkout is what
+  Shopify and WooCommerce pay-on-delivery tools use against fake and prank orders (a boda riding to nobody); free
+  area names per shop never match across a cart; 24 hours is Best Buy's rule for sellers (Vinterior gives 72,
+  Amazon lets the buyer cancel until it ships).

@@ -88,4 +88,4 @@ Each step ships with its screens, tests and docs before the next starts.
 
 ## Still to settle (bloodykheeng)
 
-Nothing open. Everything is in `docs/decisions.md` (D1-D39).
+Nothing open. Everything is in `docs/decisions.md` (D1-D40).
