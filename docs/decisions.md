@@ -455,3 +455,35 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   signed ledger makes "what is owed comes from the next payout" arithmetic rather than a rule to remember. Shops
   carry the fees of a sale they cancel because the gateway and the payout were really spent; the commission was
   not earned, so it goes back. **To review with bloodykheeng.**
+
+### D42. Places as a tree, lists that scale, map pins, "in business since" (10 Dec 2026)
+- **Decision:**
+  - **Delivery areas become a tree of places, as deep as each country needs** (reopens D40's region › area). The
+    Admin's one list stays (D40), but any place may hold others: Uganda › Central › Kampala › ... › village, Kenya ›
+    Nairobi › Westlands. Each place carries its level's name ("District", "Parish"), free per country.
+  - **Uganda is seeded from the official register SDS and NICE use**: region › district › county › sub-county ›
+    parish › village (71,217 villages, `sub_locations.xlsx` in SDS), copied once into the API as data.
+  - **A shop's terms (fee, usual time, pay on delivery) are set on any place and cover everything under it**; the
+    nearest place with terms wins, so "all of Kampala at 5,000, Nakawa at 7,000" is two rows, and a place inside a
+    covered one can be marked not delivered to.
+  - **Buyers find their place by search** ("Ntinda" shows "Ntinda, Nakawa, Kampala"), never a list of thousands.
+  - **A shop asks for a missing place; the Admin adds it** (as category requests), so names stay one list.
+  - **No list or tree is sent whole once it can grow**: categories, places and a shop's terms are paged, searched
+    and opened level by level; what belongs to one shop or vendor has a hard cap.
+  - **Map pins** (latitude, longitude) on shop locations and on the buyer's address at checkout (optional), with
+    "Open in Google Maps" and "Directions"; a place may carry one too, optional. Built after the dashboard.
+  - **A shop records "in business since"**, the moment its business began (not when it joined Kheengz), stored as a
+    `dateTime` in UTC, the first moment of that business day, through the `Moment` cast (coding-notes
+    `dates-and-timezones-with-an-ai-agent.md`, rule 7). Any other date a record needs follows the same rule.
+  - Order of work: the scale fixes, then step 7, then the dashboard (period, filters, figures and charts as in
+    Letshego and NICE), then the maps.
+  - **As built:** places sort by name (no Up and Down: nobody orders 84,000 places by hand); a search ranks the
+    name itself first, then names starting with it, then the rest, so "Kampala" the district comes before the 35
+    villages named after it. A place never moves to another parent (its shops' terms and buyers' addresses mean
+    that place). At most 8 levels; at most 300 terms per shop (set them on a bigger place instead).
+    The storefront no longer lists a shop's places before the cart: the buyer sees the fee for their place at
+    checkout.
+- **Why:** bloodykheeng, 10 Dec 2026: the system will be used by many people and in other countries, so pages
+  that load everything do not last; Uganda's boundaries from village up are already known and used in SDS and
+  NICE; shops in Kenya and elsewhere need their own levels. Asking rather than adding keeps D40's reason (one name
+  per place, so every shop in a cart prices the same place).

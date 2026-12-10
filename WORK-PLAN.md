@@ -101,6 +101,12 @@ Each step ships with its screens, tests and docs before the next starts.
       page, Kheengz's Money overview, Payments, Payouts and Refunds; buttons on the right (dashboard-patterns
       §23); a sidebar that fits a laptop folded (§24); the app's own icons. Tests: 191 Pest (SQLite and MySQL),
       26 Playwright on a production build.
+      Then (10-11 Dec 2026, D42): nothing that grows is read whole. Categories and places open a level at a time
+      and search every level; Uganda's register seeded (84,572 places, region to village); a shop's terms cover
+      everything under a place, paged, and a shop asks for a missing place; checkout searches places on the
+      server. Lists open on everything with any filter in the address; Notifications searched; a clear way back
+      on every page; "In business since"; every rate limit counts on its own. Tests: 199 Pest (SQLite and MySQL),
+      29 Playwright on a production build.
 - [ ] **7. Counter sales**; SMS; product video and TikTok links
 
 ## Still to settle (bloodykheeng)
