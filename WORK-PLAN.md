@@ -82,7 +82,15 @@ Each step ships with its screens, tests and docs before the next starts.
       Then (7 Dec 2026): Next.js 16.5.0; pages cached until the API says they changed and real 404s for shops and
       products (D39); every list ends on its id and the suite runs on MySQL too (`docs/lessons.md`); a demo shop
       seeder. Tests: 148 Pest, 21 Playwright on a production build.
-- [ ] **5. Orders**: buyers, addresses, delivery areas, riders; orders, shop orders, items, status changes
+- [x] **5. Orders** (10 Dec 2026). API: buyers without accounts (a phone code once, then a 90-day token),
+      saved addresses, Kheengz's delivery areas by region and each shop's terms (fee, usual time, pay on delivery
+      up to a limit, collection); one checkout split into shop orders, placed once per checkout id, stock held
+      at placing and sold or released at the end; each shop moves its part (confirm, pack, out with a rider,
+      delivered, came back) and the buyer may cancel until it is confirmed; a reminder at 2 hours and a cancel at
+      24; SMS to buyer and shop at each step (`kheengz-laravel/docs/orders.md`, D40). Web: cart, one-page
+      checkout, the order page, My orders and Track at 393 px; the dashboard's orders, riders, a shop's delivery
+      and the Admin's delivery areas (`kheengz-nextjs/docs/orders.md`). Tests: 176 Pest (SQLite and MySQL),
+      22 Playwright on a production build.
 - [ ] **6. Money**: shop payment methods, payments, payouts, the shop ledger, debt and hiding
 - [ ] **7. Counter sales**; SMS; product video and TikTok links
 
