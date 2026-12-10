@@ -418,3 +418,40 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   Shopify and WooCommerce pay-on-delivery tools use against fake and prank orders (a boda riding to nobody); free
   area names per shop never match across a cart; 24 hours is Best Buy's rule for sellers (Vinterior gives 72,
   Amazon lets the buyer cancel until it ships).
+
+### D41. How money moves (settled while building Phase 1 step 6, 10 Dec 2026; delegated)
+- **Decision:**
+  - **One online payment per order**, covering every part paid online, one way for all of it: Mobile Money
+    through MarzPay or OlyCash (the buyer picks, D15) or card through MarzPay when the Admin has card on. Parts
+    paid online wait as **Awaiting payment**: their stock is held but the shop is not told. Paid, they become
+    Placed and the shop hears as for any order. Unpaid an hour after the order, they are cancelled and their
+    stock released; the buyer can pay again until then.
+  - Each shop switches on **Mobile Money** (on by default) and **card** (off); pay on delivery stays set per
+    delivery area (D40).
+  - **The shop ledger is one signed sum per shop**: above zero Kheengz holds the shop's money, below zero the
+    shop owes. What a shop owes therefore comes out of its next online sale by itself (D14's proposal).
+  - **A part paid online** posts: the sale (+ its total), its share of the gateway fee, the commission (rate x
+    items + the fixed fee) and the service fee. Then the shop's whole balance is **paid out at once** (D22) if it
+    reaches the minimum (UGX 500 to Mobile Money, 2,500 to a bank) and the shop has a Verified destination: the
+    payout fee and the payout are posted as it is queued. A payout that still fails after three tries is posted
+    back (Payout returned), the vendor and the Admin are told, and it goes out with the next sale or when the
+    Admin retries it.
+  - **A part paid on delivery** posts the commission and service fee as owed when it is delivered or collected.
+  - **A paid part cancelled or returned**: the buyer cannot cancel a paid part on the site (they call the shop);
+    when the shop or Kheengz cancels it, the buyer is owed the full part back, refunded by the Admin from the
+    wallet and recorded (as GiftNest records refunds). The ledger posts the refund against the shop and returns
+    the commission and service fee; the gateway and payout fees stay with the shop.
+  - **Paying what is owed**: a Mobile Money prompt from the shop's Money page for exactly what it owes. Kheengz
+    carries the gateway fee on these.
+  - **Hiding (D28)** is checked after every ledger change and daily; the shop is warned by SMS and in the bell
+    three days before the day limit, or past 80% of the amount limit.
+  - **Fees**: the gateway's own figure when its answer carries one (MarzPay's `charge`), else the published rate
+    (MarzPay Mobile Money 3%, card 5%; OlyCash 3% until OlyCash confirms). Payout fees follow MarzPay's published
+    bands for both wallets until OlyCash gives its own.
+  - **Locally nothing moves money**: `PAYMENT_DRIVER=sandbox` puts Approve and Decline on the buyer's waiting
+    screen (approved by itself after 25 seconds) and marks payouts paid at once.
+- **Why:** bloodykheeng asked for step 6 to be built in full and tested; these are the choices that keep D12, D14,
+  D22, D23, D28 and D34 true together. One payment per order is D34's "one Mobile Money prompt for its total". A
+  signed ledger makes "what is owed comes from the next payout" arithmetic rather than a rule to remember. Shops
+  carry the fees of a sale they cancel because the gateway and the payout were really spent; the commission was
+  not earned, so it goes back. **To review with bloodykheeng.**

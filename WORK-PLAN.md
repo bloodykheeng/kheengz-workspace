@@ -91,7 +91,16 @@ Each step ships with its screens, tests and docs before the next starts.
       checkout, the order page, My orders and Track at 393 px; the dashboard's orders, riders, a shop's delivery
       and the Admin's delivery areas (`kheengz-nextjs/docs/orders.md`). Tests: 176 Pest (SQLite and MySQL),
       22 Playwright on a production build.
-- [ ] **6. Money**: shop payment methods, payments, payouts, the shop ledger, debt and hiding
+- [x] **6. Money** (10 Dec 2026). API: one online payment per checkout through the gateway the buyer picks
+      (MarzPay or OlyCash behind `PaymentGateway`, a sandbox in dev), parts paid online wait hidden from the shop
+      until paid and are cancelled unpaid after an hour; a signed ledger per shop (sale, gateway fee, commission,
+      payout fee, payout, refunds, adjustments), the whole balance paid out to a verified destination at once, a
+      refused payout tried three times; commission owed on pay on delivery; a cancelled paid part owes the buyer a
+      refund, recorded by Kheengz; debt paid by a prompt, the shop warned at 80% of its limit and hidden over it
+      (`kheengz-laravel/docs/payments.md`, D41). Web: paying at checkout and from the order page, a shop's Money
+      page, Kheengz's Money overview, Payments, Payouts and Refunds; buttons on the right (dashboard-patterns
+      §23); a sidebar that fits a laptop folded (§24); the app's own icons. Tests: 191 Pest (SQLite and MySQL),
+      26 Playwright on a production build.
 - [ ] **7. Counter sales**; SMS; product video and TikTok links
 
 ## Still to settle (bloodykheeng)
