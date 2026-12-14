@@ -565,3 +565,24 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
 - **Why:** bloodykheeng, 14 Dec 2026: "the buyers now, where do they log in in the app to place orders? ... the whole
   marketplace as it is in web needs to be there on phone too". One app because people find and install one, a shop
   owner also buys, and the account and phone code are shared; Jumia-style separate seller apps split the audience.
+### D47. Buying needs no account and no code; an account later gathers every order (14 Dec 2026)
+- **Decision (bloodykheeng):** a buyer orders with a name and a phone (email optional), with no account and **no
+  code at checkout**, on the app and the website. This replaces D40's phone code before ordering. If they create an
+  account later, with that phone or email (confirmed once by a code), **every order made with it appears under the
+  account**.
+- **How (recommended, to build with the buyer side, D46):** the phone stays required (the rider calls; SMS says what
+  happens); each shop confirms every order within 24 hours anyway and can call before sending, which is the guard
+  against made-up orders. A code is asked only to **see past orders on a new phone** ("My orders": someone typing your
+  number must not read your orders) and when **creating an account**. Track by phone and order number stays.
+- **Why:** bloodykheeng, 14 Dec 2026: "allow one to shop or buy without needing to log in or create an account, as long
+  as we can get their phone or email; we need to make people's lives easy and smooth, this is 2026, no need of
+  suffering; in future in case they create an account they can still see all their orders under that account".
+
+### D48. The brand line: "Shop like royalty." (14 Dec 2026)
+- **Decision:** Kheengz (said like "kings"), in royal green and gold (D8), opens with **"Shop like royalty."** and
+  **"Every buyer is royalty here."** under it: the app's opening animation (the crown drops onto the K, the name rises,
+  the line follows, about 1.4 s while the app starts, never an extra wait; still with reduce motion). Other lines kept
+  for marketing: "Shop like a king. Be served like a queen.", "Where every order is served like royalty.", and for
+  sellers "Your shop, your kingdom."
+- **Why:** bloodykheeng: "a smooth animation for our splash screen, Kheengz with a nice tagline, i.e. shop with us and
+  you'll be served like a prince or princess or land of royalty ... very fantastic taglines".
