@@ -47,8 +47,18 @@ npm install
 
 ## Running
 
-Each in its own terminal: `php artisan serve`, `php artisan reverb:start --debug`, `php artisan queue:work`,
-`php artisan schedule:work` (API), and `npm run dev` (web).
+Run only the app you are working on: the PC has 16 GB and VS Code freezes when everything runs at once (14 Dec
+2026; coding notes `ai-agents/dev-pc-memory-and-servers.md`).
+
+| Working on | Run, each in its own terminal | Leave off |
+| --- | --- | --- |
+| The website | `php artisan serve`, `php artisan queue:work`, `php artisan reverb:start --debug` (live screens), `npm run dev` (in kheengz-nextjs) | Expo |
+| The phone app | `php artisan serve --host=0.0.0.0 --port=8000`, `php artisan queue:work` (email codes), `npx expo start` (in kheengz-mobile; see its README) | `npm run dev`, Reverb (the app does not use it yet) |
+| The API alone (tests, migrations) | nothing (Pest needs no server) | everything |
+| Browser tests | the production build the e2e script starts | `npm run dev` (same port, and memory) |
+
+`php artisan schedule:work` (reminders, the 24-hour cancel) when testing those. Check free memory before a build, a
+test suite or an install, and run those one after another, never together.
 
 ## Environments and secrets
 

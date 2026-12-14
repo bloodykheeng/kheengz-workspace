@@ -66,6 +66,15 @@ Next, every list paged (5 per page) with state in the URL, every write confirmed
   before committing a step also `composer test:mysql` (the same suite on MySQL, as production runs)
 - FE: `cd kheengz-nextjs && npx tsc --noEmit -p tsconfig.json && npx eslint app components lib services hooks`
 
+## Servers on this PC (16 GB: read before starting anything)
+
+Three apps, one PC with 16 GB of RAM: with every server running plus VS Code, Chrome and a check, VS Code froze twice
+on 14 Dec 2026. Run only the servers of the app being worked on (the table in [README.md](README.md) "Running": the
+phone app needs the API on `0.0.0.0`, the queue and Expo, not `next dev` or Reverb); check free memory before a build,
+a suite or an install, and run those one after another; stop the servers you started (whole process trees) when the
+work ends or bloodykheeng leaves, and say what still runs. The full rules: coding notes
+`ai-agents/dev-pc-memory-and-servers.md`.
+
 ## Working here
 
 Work on the branch **`farouk`** in all three repos, never on `main` (`main` holds only the first commits, as in
