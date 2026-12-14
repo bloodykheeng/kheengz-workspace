@@ -83,7 +83,9 @@ From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-t
    offline.
 2. **Sync engine with orders** (done 14 Dec 2026): the API's sync endpoints (SyncKinds, copied from Letshego) and moves
    sent once with the phone's id and time (`moved_at`); the app's database, outbox, first download and sync line;
-   orders read and moved offline. Next in this step: orders a shop takes itself and counter sales, recorded offline.
+   orders read and moved offline. Then (14 Dec 2026, D49): sales the shop records itself (walk-ins, phone calls, WhatsApp),
+   offline, with the products downloaded to the phone; tested on the phone (a walk-in, a phone order offline with a step
+   on it, both reaching Kheengz).
 3. **Products and stock** offline, photos queued.
 4. **Money, riders, the business and shops.**
 5. **Counter sales** (Phase 1 step 7) offline.
