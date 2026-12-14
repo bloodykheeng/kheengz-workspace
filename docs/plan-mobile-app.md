@@ -72,7 +72,7 @@ From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-t
 
 ## 4. Order of work
 
-1. **Foundation** (14 Dec 2026): form fields with errors under them and red borders, show or hide the password,
+1. **Foundation** (done 14 Dec 2026, kheengz-mobile 665d7ca; the API's shop-app sign-in and order counts): form fields with errors under them and red borders, show or hide the password,
    Sell on Kheengz with the email code, forgot password, the bottom bar, the orders tabs explained, the session kept
    offline.
 2. **Sync engine with orders:** the API's sync endpoints and idempotent moves; the app's database, outbox and sync
