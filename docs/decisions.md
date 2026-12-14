@@ -510,3 +510,22 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   yet my intention", "Start shopping does not mind the shop I'm on", "I'm not seeing theming dark or light mode".
   Shops sell under their own name and address (D19, D26); a buyer sent to the marketplace mid-purchase is a sale the
   shop may lose.
+
+### D44. The dashboard's home: figures for a period and a shop, each opening its rows (14 Dec 2026; delegated)
+- **Decision:** the home page carries, for Kheengz (every shop) and a vendor's people (their shops) alike:
+  - one period bar (Today / Week / Month / Quarter / Year so far, Pick days) and one Filters dialog (which shop), all
+    in the address; one sentence saying what is shown;
+  - **Needs you now**: what to act on today (orders waiting, refunds to send, failed payouts, reviews, requests), each
+    a link to its list;
+  - figure cards: orders placed, value ordered, average order, handed over, cancelled or returned, commission, each
+    against the same number of days just before, with a hover card that gives both figures in full;
+  - charts: orders and value by day, week or month; where the orders went; how they were paid; top shops and
+    products;
+  - **every figure opens exactly the rows it counted** (the orders list's `moved` window, one definition shared with
+    the figures), and the shortcuts below.
+  Orders count when the shop was told (`placed_at`); handed over and stopped by the step's own time.
+- **Why:** bloodykheeng, 10 Dec 2026: "a better dashboard with filters and charts and card numbers and also global
+  filters then shortcuts; get ideas from the MRDRS dashboard or Elevate Pesa or NICE or Letshego", and 14 Dec 2026:
+  "work on all of these". Built from Letshego's (the newest foundation) and the coding notes' dashboard rules: one
+  period bar, figures against the days before, an arrow to the rows behind each figure, never a figure the system
+  does not compute.
