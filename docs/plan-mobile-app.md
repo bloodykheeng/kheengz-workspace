@@ -1,0 +1,101 @@
+# Plan: the phone app, a whole business without the web, offline first (D45)
+
+Started 14 Dec 2026. The app is `kheengz-mobile` (React Native with Expo, D9). The decision is D45 in
+[decisions.md](decisions.md); this is how it is built and in what order. §2 is a proposal until bloodykheeng agrees
+it.
+
+## 1. What a vendor can do in the app (parity with the web)
+
+| Area | Screens | Web page it matches |
+| --- | --- | --- |
+| Getting in | Sign in (email, phone or username; show or hide the password), Sell on Kheengz (apply), confirm the email by code, forgot password (code by email or SMS, new password) | `/login`, `/sell`, `/forgot-password` |
+| Home | Needs you now, figures for a period and a shop, charts (D44) | `/dashboard` |
+| Orders | One list with status tabs and counts, each tab explained; an order with its buyer, items, delivery, map and the moves allowed; call or WhatsApp the buyer; rider chosen from the shop's riders | `/dashboard/orders` |
+| Products | Each shop's products, searched; the editor (details, options and variants, price breaks, photos from the camera or gallery); publish, hide | `/dashboard/shops/[id]/products`, `/dashboard/products/[id]` |
+| Stock | Levels per variant and location, low and out; receive, count, damaged, returned, moved; history | `/dashboard/shops/[id]/stock` |
+| Money | Balance, ledger, payouts, pay out, debt and paying it, payment methods | `/dashboard/shops/[id]/money` |
+| More | My business (details, papers, team, payout numbers), shops (details, look, delivery, sections, share link), riders, notifications, profile, devices signed in, sign out | `/dashboard/vendor`, `/dashboard/shops/[id]`, `/dashboard/riders` |
+| Later | Counter sales (Phase 1 step 7), barcode scanning, push alerts, product video | |
+
+The bottom bar: **Home, Orders, Products, Money, More**. Each tab has its own stack, so a deep page keeps its tab lit
+(coding notes, navigation §5).
+
+## 2. Offline, feature by feature (proposed)
+
+From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-to-clients.md` §3).
+
+| Work | Bucket | Why |
+| --- | --- | --- |
+| Reading orders, products, stock, riders, the shop's settings, the last money figures | **Offline** | The phone keeps its own shops' data; figures say "as of 2:10 PM" |
+| Adding or editing a product, its variants and prices; photos | **Offline** | One shop edits its own products; photos wait on the phone and upload when online |
+| Adding or editing a rider | **Offline** | Only this vendor uses them |
+| Moving an order (confirm, pack, out with a rider, delivered, came back) | **Offline, confirmed by Kheengz** | The buyer may have cancelled, or the 24 hours run out, while the phone was offline; it shows Waiting, then Accepted or Refused with the reason |
+| Counter sales (step 7) | **Offline, confirmed by Kheengz** | Stock is shared with online orders; the receipt number is made on the phone (device prefix), the sale checked on arrival |
+| Stock received, counted, damaged, returned, moved | **Offline, confirmed by Kheengz** | Stock is movements, never a balance edited on the phone (D37) |
+| Publishing a product, submitting a shop for review | **Offline, confirmed by Kheengz** | Kheengz's rules decide (on sale, review) |
+| Paying out, paying a debt, payment methods, payout numbers (name lookup) | **Online only** | A gateway or Kheengz must answer at once |
+| Sign up, confirm the email, forgot password, first sign-in on a phone | **Online only** | The server checks the person |
+| A shop's look and delivery areas | **Online only** | The preview and the 84,572 places live on the server |
+
+## 3. How it works
+
+- **The phone's database:** `expo-sqlite`, the shop's own rows only. Encrypted with SQLCipher in the development
+  and store builds (Expo Go cannot load it, so Expo Go is for test data only), the key in the phone's secure store.
+- **Ids made on the phone:** ULIDs, like every Kheengz table, so a record created offline keeps its id on the
+  server; every save is "insert or update by id".
+- **The outbox:** every offline change is a row (what, the record, an idempotency key); sent in order when online;
+  the API answers the same way to the same key twice, so a retry never doubles.
+- **The pull:** one "what changed since" probe (`server_time` is the cursor, never the phone's clock), then pages of
+  2,000 by `(updated_at, id)` per table, tombstones for deletes, each page saved in one transaction.
+- **Live:** Reverb says "your shop changed" and the app syncs; a slow safety poll when Reverb is unreachable; push
+  alerts in the development build.
+- **Four times on every record made or changed on the phone** (bloodykheeng, 14 Dec 2026; coding notes
+  `flutter/flutter-offline-desktop-and-mobile.md` §3.6), all UTC on the wire, shown in the phone's own time:
+  `created_at` (when it happened on the phone; the API keeps it, so a sale made at 8 AM and sent at 3 PM still
+  reads 8 AM), `edited_at` (the last edit on a phone; "newest edit wins" compares these), `synced_at` (when it first
+  reached Kheengz, and from which device), `updated_at` (Kheengz's last change, the pull cursor). Screens say
+  "Recorded 8:12 AM · Sent 3:05 PM", or "Not sent yet". Reports count by `created_at` (the event's own time). A
+  phone time in the future is clamped to the server's and logged, never refused. On the API: nullable
+  `edited_at` and `synced_at` (and `device_id`) on every table the phone writes, added before the phone sends them.
+- **Who may use the app is decided before anything downloads.** The sign-in answers for the app: a vendor owner or
+  staff member gets a token; anyone else (Kheengz's own Admin and Staff, an account with no vendor) is refused with
+  "This app is for shops. Kheengz's back office is on the web at ...", and no token, so nothing downloads. Every
+  screen that stops a signed-in person (refused, suspended vendor, removed from the team, app too old) has **Sign
+  out** and **Sign in as someone else**; never a screen with only a sentence (Letshego and MRDRS, 14 Dec 2026,
+  coding notes `project-inbox/`).
+- **The first sign-in on a phone** downloads the shop's data on the sign-in screen with a real percentage, and
+  resumes after a dropped connection.
+- **Always visible:** the sync line (All sent / N waiting / Offline since ...), a wrong-clock banner over 5 minutes,
+  devices signed in listed and revocable from the web and the app.
+- **Staying signed in offline:** the token and the profile stay on the phone; only the API refusing the token (401)
+  signs out, never a missing network.
+
+## 4. Order of work
+
+1. **Foundation** (14 Dec 2026): form fields with errors under them and red borders, show or hide the password,
+   Sell on Kheengz with the email code, forgot password, the bottom bar, the orders tabs explained, the session kept
+   offline.
+2. **Sync engine with orders:** the API's sync endpoints and idempotent moves; the app's database, outbox and sync
+   line; orders read and moved offline.
+3. **Products and stock** offline, photos queued.
+4. **Money, riders, the business and shops.**
+5. **Counter sales** (Phase 1 step 7) offline.
+6. **Development build:** SQLCipher, push alerts, barcode scanning, **Continue with Google** (needs
+   bloodykheeng's EAS login).
+
+## 4b. Sign in with Google and other providers (to build; bloodykheeng, 14 Dec 2026: "make people's life easier")
+
+Copied from Letshego, which has it on the web and the phone: `POST auth/social-login` takes the ID token Google gave
+the app, the API checks it with Google (`App\Services\GoogleIdToken`), matches the linked Google account first, then
+the account with that verified email, links it, and issues the token; **existing accounts only** on sign-in ("No
+Kheengz account uses this Google address"), and **Sell on Kheengz** may start from Google (name and email filled,
+the email already confirmed). Web: Google's button; phone: `@react-native-google-signin/google-signin`, which needs
+the development build (not Expo Go). Apple sign-in is required by the App Store once Google is offered on iPhone.
+Buyers keep the phone code (no passwords, D40).
+
+## 5. Expo Go and SDK 59
+
+Expo Go's next store release will open only SDK 59 projects (its banner, 14 Dec 2026). The app is on SDK 58, the
+current stable; 59 is still a preview (`expo@next` 59.0.1). Until the upgrade: turn off automatic updates for Expo Go
+on the test phones. Upgrade to SDK 59 as soon as it is the stable release (`npx expo install expo@^59 --fix`, then
+the upgrade notes).

@@ -529,3 +529,22 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   "work on all of these". Built from Letshego's (the newest foundation) and the coding notes' dashboard rules: one
   period bar, figures against the days before, an arrow to the rows behind each figure, never a figure the system
   does not compute.
+
+### D45. The phone app runs a whole business without the web, offline first (14 Dec 2026)
+- **Decision (settled):**
+  - **Everything a vendor and their staff do on the web, they can do in the app**: Sell on Kheengz (apply, confirm
+    the email), sign in, forgot password, the home figures, orders, products with photos from the camera, stock,
+    money and payouts, riders, the business (papers, team, payout numbers), each shop (look, delivery, sections),
+    notifications and profile. Kheengz's own back office (reviews, settings) stays on the web for now.
+  - **Offline first**: the app keeps the shop's own data on the phone and works without a network; what was done
+    offline is sent by itself when the network returns, and the screen always says where things stand ("All sent",
+    "3 waiting to send", "Offline since 2:10 PM").
+- **Proposed, to agree with bloodykheeng:** which work is offline, feature by feature
+  ([plan-mobile-app.md](plan-mobile-app.md) §2): reading everything and editing products, riders and drafts
+  **offline**; moving an order, counter sales and stock changes **offline, confirmed by Kheengz** (saved as
+  Waiting, then accepted or refused with the reason); payments, payouts, payout numbers, sign-up and password resets
+  **online only**, saying so plainly.
+- **Why:** bloodykheeng, 14 Dec 2026: "that app should be professional that someone can use it fully even without
+  needing the web, cos in Uganda many people have no laptops", and "the app should be offline first, that's a big
+  selling point". The rules come from the coding notes (`architecture/offline-first-sync-at-scale.md`,
+  `ai-agents/offline-and-online-explaining-to-clients.md`) and Letshego's and MRDRS's field apps.
