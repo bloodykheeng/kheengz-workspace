@@ -20,7 +20,7 @@ it.
 The bottom bar: **Home, Orders, Products, Money, More**. Each tab has its own stack, so a deep page keeps its tab lit
 (coding notes, navigation §5).
 
-## 2. Offline, feature by feature (agreed 14 Dec 2026, except the commission on orders a shop takes itself)
+## 2. Offline, feature by feature (agreed 14 Dec 2026)
 
 From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-to-clients.md` §3).
 
@@ -30,7 +30,7 @@ From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-t
 | Adding or editing a product, its variants and prices; photos | **Offline** | One shop edits its own products; photos wait on the phone and upload when online |
 | Adding or editing a rider | **Offline** | Only this vendor uses them |
 | Moving an order (confirm, pack, out with a rider, delivered, came back) | **Offline, confirmed by Kheengz** | The buyer may have cancelled, or the 24 hours run out, while the phone was offline; it shows Waiting, then Accepted or Refused with the reason |
-| **Recording a sale or an order the shop took itself** (step 7: walk-in counter sales, and orders by phone call or WhatsApp, to deliver or to collect), paid in cash now, cash on delivery, or Mobile Money sent straight to the shop | **Offline, confirmed by Kheengz** | bloodykheeng, 14 Dec 2026: "pay on delivery does not need the network; orders made off the app, someone can record them too". No gateway is involved, so nothing needs the network: the phone gives the number (device prefix), holds the stock at once, and Kheengz checks it on arrival (stock still there). Moving it on and "delivered, cash collected" work offline too. Commission: none, as counter sales (D27), since the shop brought the buyer (proposed, to confirm) |
+| **Recording a sale or an order the shop took itself** (step 7: walk-in counter sales, and orders by phone call or WhatsApp, to deliver or to collect), paid in cash now, cash on delivery, or Mobile Money sent straight to the shop | **Offline, confirmed by Kheengz** | bloodykheeng, 14 Dec 2026: "pay on delivery does not need the network; orders made off the app, someone can record them too". No gateway is involved, so nothing needs the network: the phone gives the number (device prefix), holds the stock at once, and Kheengz checks it on arrival (stock still there). Moving it on and "delivered, cash collected" work offline too. Commission: charged on orders by phone call or WhatsApp like any order, owed as on pay on delivery when paid in cash or to the shop (settled 14 Dec 2026); walk-in counter sales none (D27) |
 | Stock received, counted, damaged, returned, moved | **Offline, confirmed by Kheengz** | Stock is movements, never a balance edited on the phone (D37) |
 | Publishing a product, submitting a shop for review | **Offline, confirmed by Kheengz** | Kheengz's rules decide (on sale, review) |
 | Paying out, paying a debt, payment methods, payout numbers (name lookup) | **Online only** | A gateway or Kheengz must answer at once |

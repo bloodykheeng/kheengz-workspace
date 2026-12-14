@@ -547,8 +547,10 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   payments, payouts, payout numbers, sign-up, password resets and searching every place **online only**, saying so
   plainly. bloodykheeng: "pay on delivery doesn't need [the network], also orders made off the app, someone can
   record them too", and frequently used places kept on the phone.
-- **Proposed, to confirm:** no commission on orders a shop takes itself, as on counter sales (D27): the shop brought
-  the buyer.- **Why:** bloodykheeng, 14 Dec 2026: "that app should be professional that someone can use it fully even without
+- **Commission on orders a shop takes itself (settled 14 Dec 2026):** an order by phone call or WhatsApp, recorded in
+  the app, pays the commission like any order (D4); paid in cash or to the shop's own Mobile Money, it is owed as on
+  pay on delivery (D14) and comes off the next payout or is paid by a prompt. bloodykheeng: "I think we should
+  commission them too". Walk-in counter sales keep D27 (no commission) until bloodykheeng says otherwise.- **Why:** bloodykheeng, 14 Dec 2026: "that app should be professional that someone can use it fully even without
   needing the web, cos in Uganda many people have no laptops", and "the app should be offline first, that's a big
   selling point". The rules come from the coding notes (`architecture/offline-first-sync-at-scale.md`,
   `ai-agents/offline-and-online-explaining-to-clients.md`) and Letshego's and MRDRS's field apps.
