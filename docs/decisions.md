@@ -570,7 +570,7 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   code at checkout**, on the app and the website. This replaces D40's phone code before ordering. If they create an
   account later, with that phone or email (confirmed once by a code), **every order made with it appears under the
   account**.
-- **How (recommended, to build with the buyer side, D46):** the phone stays required (the rider calls; SMS says what
+- **How (agreed 14 Dec 2026: "a code always is so expensive"; to build with the buyer side, D46):** the phone stays required (the rider calls; SMS says what
   happens); each shop confirms every order within 24 hours anyway and can call before sending, which is the guard
   against made-up orders. A code is asked only to **see past orders on a new phone** ("My orders": someone typing your
   number must not read your orders) and when **creating an account**. Track by phone and order number stays.
@@ -578,11 +578,13 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   as we can get their phone or email; we need to make people's lives easy and smooth, this is 2026, no need of
   suffering; in future in case they create an account they can still see all their orders under that account".
 
-### D48. The brand line: "Shop like royalty." (14 Dec 2026)
-- **Decision:** Kheengz (said like "kings"), in royal green and gold (D8), opens with **"Shop like royalty."** and
-  **"Every buyer is royalty here."** under it: the app's opening animation (the crown drops onto the K, the name rises,
-  the line follows, about 1.4 s while the app starts, never an extra wait; still with reduce motion). Other lines kept
-  for marketing: "Shop like a king. Be served like a queen.", "Where every order is served like royalty.", and for
-  sellers "Your shop, your kingdom."
+### D48. The brand line: "Shop like a king. Be served like a queen." (14 Dec 2026)
+- **Decision (bloodykheeng's choice of the lines proposed):** Kheengz (said like "kings"), in royal green and gold
+  (D8), opens with **"Shop like a king."** and **"Be served like a queen."** The app's opening (about 3.5 s, while the
+  app starts; bloodykheeng found 1.4 s too fast): the K mark grows in, the gold crown drops onto it, "Kheengz" rises
+  with a gold shine, then the two lines arrive **a word at a time**, "king" and "queen" landing in gold under a small
+  sparkling crown; it leaves by **lifting away** (rising, growing a little and dissolving onto the app); still, with
+  no movement, when the phone asks for reduced motion. Other lines kept for marketing: "Shop like royalty.", "Every
+  buyer is royalty here.", "Where every order is served like royalty.", and for sellers "Your shop, your kingdom."
 - **Why:** bloodykheeng: "a smooth animation for our splash screen, Kheengz with a nice tagline, i.e. shop with us and
   you'll be served like a prince or princess or land of royalty ... very fantastic taglines".
