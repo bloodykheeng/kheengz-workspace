@@ -107,6 +107,11 @@ Each step ships with its screens, tests and docs before the next starts.
       server. Lists open on everything with any filter in the address; Notifications searched; a clear way back
       on every page; "In business since"; every rate limit counts on its own. Tests: 199 Pest (SQLite and MySQL),
       29 Playwright on a production build.
+      Then (14 Dec 2026): buyers stay in a shop at `/shop/<shop>` and light and dark on the storefront (D43); every
+      list searched, typed text never a pattern; the dashboard's home with a period bar, Needs you now, figure cards
+      and charts, each figure opening its rows (D44); tests that never reach the outside world. The phone app
+      started (`kheengz-mobile`, React Native with Expo, D9): sign in, the shop's orders and moving them on. Tests:
+      205 Pest (SQLite and MySQL), e2e on a production build.
 - [ ] **7. Counter sales**; SMS; product video and TikTok links
 
 ## Still to settle (bloodykheeng)
