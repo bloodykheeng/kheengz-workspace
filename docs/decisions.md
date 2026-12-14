@@ -73,6 +73,14 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   installers on 15 Nov 2026. The foundation comes from GiftNest.
 - **Git:** GitHub `bloodykheeng/kheengz-workspace`, `kheengz-laravel`, `kheengz-nextjs` (created by bloodykheeng),
   branch `main` (bloodykheeng's own product, as Elevate Pesa's workspace; `farouk` is for client repos).
+- **The phone app, confirmed (14 Dec 2026): React Native with Expo**, not Flutter. Buyers keep the website as
+  their door (links from WhatsApp and TikTok open it; it is to be installable); the app is first for vendors and
+  their riders (order alerts, counter sales that survive a dropped network, barcode scanning, photos and video),
+  buyers' screens after. **Why:** bloodykheeng: "faster to test ... without needing to always first build APKs":
+  Expo Go runs it from a QR code with live reload, EAS Update ships JavaScript fixes to installed phones without a
+  Play Store round, and it is TypeScript like the web app (API types, zod, TanStack Query and the formatters
+  reused). Flutter's lessons (offline sync, the encrypted device database, Reverb, push) carry over through
+  expo-sqlite with SQLCipher, expo-notifications and the Reverb client.
 
 ### D10. Firebase: one project per environment
 - **Decision:** development uses Firebase project `kheengz-dev`, production `kheengz-6f97b`, both under
@@ -487,3 +495,18 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   that load everything do not last; Uganda's boundaries from village up are already known and used in SDS and
   NICE; shops in Kenya and elsewhere need their own levels. Asking rather than adding keeps D40's reason (one name
   per place, so every shop in a cart prices the same place).
+
+### D43. Buyers stay in a shop; light and dark on the storefront too (14 Dec 2026)
+- **Decision:**
+  - **A buyer in a shop stays in it** until they choose to leave: cart, checkout, My orders, an order and Track
+    open in the shop's frame (`/shop/<shop>/...`, `<shop>.kheengz.com/cart`), "Start shopping" goes back to the shop,
+    and the one way out is a labelled "Visit every shop on Kheengz". The shop's cart is its own lines; lines from
+    other shops wait in the whole Kheengz cart (D33 unchanged: one cart in the browser), and the shop's cart says
+    so. Checkout in a shop takes only its lines.
+  - **Light and dark is one choice for the whole site**, storefront included (it was dashboards only, the
+    storefront keeping the shop's look, D19). In dark mode a shop keeps its identity: its colour is lifted until
+    it reads on the dark page; bands and photos keep their own colours.
+- **Why:** bloodykheeng, 14 Dec 2026: "when I am in a shop I can easily leak back to the main site when it is not
+  yet my intention", "Start shopping does not mind the shop I'm on", "I'm not seeing theming dark or light mode".
+  Shops sell under their own name and address (D19, D26); a buyer sent to the marketplace mid-purchase is a sale the
+  shop may lose.

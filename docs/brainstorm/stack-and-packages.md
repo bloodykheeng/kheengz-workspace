@@ -78,7 +78,8 @@ next-auth (Google), Playwright, `nextjs-toploader`. Fonts through `next/font`.
 ```
 
 Branch `farouk`, commit only when asked, each app its own repo. The foundation is copied from GiftNest (the
-newest), and anything found broken while copying gets a `notes-for-giftnest/` note, never a change there.
+newest), and anything found broken while copying gets a note in coding-notes `project-inbox/giftnest/`, never a
+change there.
 
 ## Sources
 - [Laravel 13 release notes](https://laravel.com/docs/13.x/releases.md), [endoflife.date Laravel](https://www.endoflife.date/laravel)

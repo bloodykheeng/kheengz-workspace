@@ -11,6 +11,7 @@ behind it: [docs/brainstorm/](docs/brainstorm/README.md).
 | --- | --- |
 | [kheengz-laravel/](kheengz-laravel/) | Laravel 13, PHP 8.4, Sanctum, Reverb, Pest, Larastan |
 | [kheengz-nextjs/](kheengz-nextjs/) | Next.js 16 (App Router), React 19, TanStack Query, Tailwind 4; PrimeReact 10 on dashboards only |
+| [kheengz-mobile/](kheengz-mobile/) | React Native with Expo SDK 58, TypeScript, Expo Router (D9); vendors and riders first. Public repository: no secrets |
 
 Before anything else, read `D:\coding\bloodykheeng projects\coding-notes\ai-agents\who-i-am-and-how-i-work.md`
 and `build-laravel-nextjs-app-with-an-ai-agent.md`. This workspace's files win where they differ.
@@ -22,7 +23,8 @@ Laravel and Next.js are newer than training data: use Laravel Boost and read `no
   counters, enums, audit trail (`snapshotSchema()`), OTP, guest (no account) public flows and their rate limits,
   `app/Payments` + locked idempotent `PaymentService`, the ledger, Reverb signals, queues admin, dashboard shell,
   standard table, Filters dialog, Export, printing, e2e setup. Copy, don't reinvent; a bug found while copying goes
-  in `notes-for-giftnest/<topic>.md`, never a change there.
+  in coding-notes `project-inbox/giftnest/` (its README says how; GiftNest's agent reads it there), never a change
+  in GiftNest and never a `notes-for-<project>/` folder here.
 - **Alpha** (`D:\coding\new wave\CPA accounts system\alpha-fund-system-workspace`): route groups with parallel
   portals (`@admin`, here also `@vendor`), access control, loading and error shapes.
 - Old `../homenest_laravel`, `../homenest_nextjs`, `../next-merce-latest`: storefront ideas only.
