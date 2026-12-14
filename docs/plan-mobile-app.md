@@ -66,6 +66,9 @@ From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-t
   screen that stops a signed-in person (refused, suspended vendor, removed from the team, app too old) has **Sign
   out** and **Sign in as someone else**; never a screen with only a sentence (Letshego and MRDRS, 14 Dec 2026,
   coding notes `project-inbox/`).
+- **What the phone keeps, for scale:** open orders and the last 90 days of the rest (a shop selling for years must not
+  fill the phone or make its first download slow); older orders open from Kheengz when asked (online). The same for
+  other growing kinds as they join. Every list on the phone loads 20 at a time and says how many of how many.
 - **The first sign-in on a phone** downloads the shop's data on the sign-in screen with a real percentage, and
   resumes after a dropped connection.
 - **Always visible:** the sync line (All sent / N waiting / Offline since ...), a wrong-clock banner over 5 minutes,

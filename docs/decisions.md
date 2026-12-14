@@ -588,3 +588,21 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   buyer is royalty here.", "Where every order is served like royalty.", and for sellers "Your shop, your kingdom."
 - **Why:** bloodykheeng: "a smooth animation for our splash screen, Kheengz with a nice tagline, i.e. shop with us and
   you'll be served like a prince or princess or land of royalty ... very fantastic taglines".
+### D49. Sales a shop records itself: walk-ins, phone calls, WhatsApp (14 Dec 2026; delegated details)
+- **Decision:** the app records a sale or an order the shop took itself, offline (D45), as an order like any other,
+  so stock, the orders list, the figures and the money stay in one place. Each order says **how it came**
+  (`channel`: Marketplace, Walk-in, Phone call, WhatsApp) and, when recorded on a phone, who recorded it, when it
+  happened (the phone's time, clamped) and on which device; its id is made on the phone, so a repeat is the same sale.
+  - **Walk-in** (counter sale, D17, D27): handed over at once (Collected), the stock sold at once, paid **cash** or by
+    **Mobile Money to the shop**; the buyer's name and phone are optional; **no commission and no service fee**.
+  - **Phone call / WhatsApp:** to deliver or to collect, starting **Confirmed** (the shop took it), the stock held;
+    the buyer's name and phone required (the rider calls); paid on delivery, or already paid to the shop in cash or
+    Mobile Money; **commission owed when handed over, like pay on delivery** (D45, bloodykheeng); no service fee
+    (Kheengz brought no buyer); the buyer gets the SMS with the order number and the tracking link.
+  - **Prices:** each line at the shop's own price for this sale (the listed price by default).
+  - **Numbers** stay Kheengz's (`KZ...`, never reused), given when the sale reaches Kheengz; before that the phone
+    says "Number when sent".
+  - **Stock short when it arrives** (sold online meanwhile): refused with how many Kheengz has, kept on the phone
+    with "Send again" after the stock is counted; D37 (never below zero) stands.
+- **Why:** bloodykheeng, 14 Dec 2026: "pay on delivery doesn't need the network; orders made off the app, someone can
+  record them too", "we should commission them too", walk-ins "no, they shouldn't".
