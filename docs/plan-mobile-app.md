@@ -15,7 +15,9 @@ it.
 | Stock | Levels per variant and location, low and out; receive, count, damaged, returned, moved; history | `/dashboard/shops/[id]/stock` |
 | Money | Balance, ledger, payouts, pay out, debt and paying it, payment methods | `/dashboard/shops/[id]/money` |
 | More | My business (details, papers, team, payout numbers), shops (details, look, delivery, sections, share link), riders, notifications, profile, devices signed in, sign out | `/dashboard/vendor`, `/dashboard/shops/[id]`, `/dashboard/riders` |
-| Later | Counter sales (Phase 1 step 7), barcode scanning, push alerts, product video | |
+| Buyers (D46) | The marketplace as on the website: home, categories, search, each shop in its own look, products, cart, Buy now, checkout with the phone code, My orders, Track | `/`, `/shop/[shop]`, `/cart`, `/checkout`, `/orders`, `/track` |
+| Everyone | Notifications (the bell), light / dark / as the phone, the app's own dialogs and skeletons | the dashboard's bell, the theme switch |
+| Later | Counter sales and orders a shop takes itself (step 2, next), barcode scanning, push alerts, product video | |
 
 The bottom bar: **Home, Orders, Products, Money, More**. Each tab has its own stack, so a deep page keeps its tab lit
 (coding notes, navigation §5).
@@ -82,6 +84,8 @@ From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-t
 3. **Products and stock** offline, photos queued.
 4. **Money, riders, the business and shops.**
 5. **Counter sales** (Phase 1 step 7) offline.
+5b. **The marketplace for buyers (D46):** home, categories, search, shops in their own look, products, cart, Buy now,
+   checkout with the phone code, My orders, Track; the app opens here, Sell on Kheengz / My shop lead to the shop side.
 6. **Development build:** SQLCipher, push alerts, barcode scanning, **Continue with Google** (needs
    bloodykheeng's EAS login).
 

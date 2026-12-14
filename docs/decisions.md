@@ -550,7 +550,18 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
 - **Commission on orders a shop takes itself (settled 14 Dec 2026):** an order by phone call or WhatsApp, recorded in
   the app, pays the commission like any order (D4); paid in cash or to the shop's own Mobile Money, it is owed as on
   pay on delivery (D14) and comes off the next payout or is paid by a prompt. bloodykheeng: "I think we should
-  commission them too". Walk-in counter sales keep D27 (no commission) until bloodykheeng says otherwise.- **Why:** bloodykheeng, 14 Dec 2026: "that app should be professional that someone can use it fully even without
+  commission them too". Walk-in counter sales keep D27: no commission (confirmed the same day: "no, they shouldn't").- **Why:** bloodykheeng, 14 Dec 2026: "that app should be professional that someone can use it fully even without
   needing the web, cos in Uganda many people have no laptops", and "the app should be offline first, that's a big
   selling point". The rules come from the coding notes (`architecture/offline-first-sync-at-scale.md`,
   `ai-agents/offline-and-online-explaining-to-clients.md`) and Letshego's and MRDRS's field apps.
+### D46. The whole marketplace in the phone app too, buyers included (14 Dec 2026)
+- **Decision:** the app is the marketplace as the website has it, for buyers as well as shops (it replaces D9's "buyers
+  keep the website" for the app; the website stays). **One app**: it opens on the marketplace (shops, categories,
+  search, a shop in its own look, products, cart, Buy now, checkout with the phone code and no account, My orders,
+  Track); **Sell on Kheengz** and **My shop** switch to the shop side (D45) once signed in. Links from WhatsApp and
+  TikTok still open the website, and open the app where it is installed (app links, later).
+- **Offline for buyers:** browsing what was seen keeps working; placing an order and paying need the network (D45's
+  online only), said plainly.
+- **Why:** bloodykheeng, 14 Dec 2026: "the buyers now, where do they log in in the app to place orders? ... the whole
+  marketplace as it is in web needs to be there on phone too". One app because people find and install one, a shop
+  owner also buys, and the account and phone code are shared; Jumia-style separate seller apps split the audience.
