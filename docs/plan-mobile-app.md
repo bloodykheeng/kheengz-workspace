@@ -20,7 +20,7 @@ it.
 The bottom bar: **Home, Orders, Products, Money, More**. Each tab has its own stack, so a deep page keeps its tab lit
 (coding notes, navigation §5).
 
-## 2. Offline, feature by feature (proposed)
+## 2. Offline, feature by feature (agreed 14 Dec 2026, except the commission on orders a shop takes itself)
 
 From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-to-clients.md` §3).
 
@@ -30,12 +30,13 @@ From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-t
 | Adding or editing a product, its variants and prices; photos | **Offline** | One shop edits its own products; photos wait on the phone and upload when online |
 | Adding or editing a rider | **Offline** | Only this vendor uses them |
 | Moving an order (confirm, pack, out with a rider, delivered, came back) | **Offline, confirmed by Kheengz** | The buyer may have cancelled, or the 24 hours run out, while the phone was offline; it shows Waiting, then Accepted or Refused with the reason |
-| Counter sales (step 7) | **Offline, confirmed by Kheengz** | Stock is shared with online orders; the receipt number is made on the phone (device prefix), the sale checked on arrival |
+| **Recording a sale or an order the shop took itself** (step 7: walk-in counter sales, and orders by phone call or WhatsApp, to deliver or to collect), paid in cash now, cash on delivery, or Mobile Money sent straight to the shop | **Offline, confirmed by Kheengz** | bloodykheeng, 14 Dec 2026: "pay on delivery does not need the network; orders made off the app, someone can record them too". No gateway is involved, so nothing needs the network: the phone gives the number (device prefix), holds the stock at once, and Kheengz checks it on arrival (stock still there). Moving it on and "delivered, cash collected" work offline too. Commission: none, as counter sales (D27), since the shop brought the buyer (proposed, to confirm) |
 | Stock received, counted, damaged, returned, moved | **Offline, confirmed by Kheengz** | Stock is movements, never a balance edited on the phone (D37) |
 | Publishing a product, submitting a shop for review | **Offline, confirmed by Kheengz** | Kheengz's rules decide (on sale, review) |
 | Paying out, paying a debt, payment methods, payout numbers (name lookup) | **Online only** | A gateway or Kheengz must answer at once |
 | Sign up, confirm the email, forgot password, first sign-in on a phone | **Online only** | The server checks the person |
-| A shop's look and delivery areas | **Online only** | The preview and the 84,572 places live on the server |
+| **Places on the phone**: the shop's delivery areas, the places above them (district, region) and every place used recently on an order | **Offline** | bloodykheeng, 14 Dec 2026: "someone can record his frequently used places, they be on the phone, so when offline they can easily be used". Picking an area for an order, or editing the fee of an area the shop already serves, works offline |
+| Searching all 84,572 places for a new one; a shop's look (the preview) | **Online only** | They live on the server; a place found once stays on the phone after that |
 
 ## 3. How it works
 

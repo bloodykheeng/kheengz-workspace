@@ -539,12 +539,16 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   - **Offline first**: the app keeps the shop's own data on the phone and works without a network; what was done
     offline is sent by itself when the network returns, and the screen always says where things stand ("All sent",
     "3 waiting to send", "Offline since 2:10 PM").
-- **Proposed, to agree with bloodykheeng:** which work is offline, feature by feature
-  ([plan-mobile-app.md](plan-mobile-app.md) §2): reading everything and editing products, riders and drafts
-  **offline**; moving an order, counter sales and stock changes **offline, confirmed by Kheengz** (saved as
-  Waiting, then accepted or refused with the reason); payments, payouts, payout numbers, sign-up and password resets
-  **online only**, saying so plainly.
-- **Why:** bloodykheeng, 14 Dec 2026: "that app should be professional that someone can use it fully even without
+- **Which work is offline (agreed 14 Dec 2026)**, feature by feature ([plan-mobile-app.md](plan-mobile-app.md) §2):
+  reading everything, editing products and riders, and the places the shop uses (its delivery areas, the places above
+  them and those used recently) **offline**; moving an order, stock changes, and **recording a sale or an order the
+  shop took itself** (walk-in, phone call, WhatsApp; cash now, cash on delivery or Mobile Money paid straight to the
+  shop) **offline, confirmed by Kheengz** (saved as Waiting, then accepted or refused with the reason); online
+  payments, payouts, payout numbers, sign-up, password resets and searching every place **online only**, saying so
+  plainly. bloodykheeng: "pay on delivery doesn't need [the network], also orders made off the app, someone can
+  record them too", and frequently used places kept on the phone.
+- **Proposed, to confirm:** no commission on orders a shop takes itself, as on counter sales (D27): the shop brought
+  the buyer.- **Why:** bloodykheeng, 14 Dec 2026: "that app should be professional that someone can use it fully even without
   needing the web, cos in Uganda many people have no laptops", and "the app should be offline first, that's a big
   selling point". The rules come from the coding notes (`architecture/offline-first-sync-at-scale.md`,
   `ai-agents/offline-and-online-explaining-to-clients.md`) and Letshego's and MRDRS's field apps.
