@@ -348,8 +348,9 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   - **Photos are ours**: re-encoded to WebP (1600 px and 480 px), turned upright, every byte of metadata
     stripped (a phone photo's GPS is often the vendor's home), at least 400 px, at most 10 per product. A
     pasted link is copied once, only from public addresses.
-  - **Limits**: 4 category levels, 3 options and 100 variants per product, 5 price breaks per variant,
-    30 sections per shop.
+  - **Limits**: 3 options and 100 variants per product, 5 price breaks per variant. How deep categories and
+    sections go and how many sections a shop has are set in `config/catalogue.php` since D53 (they were 4 levels
+    and 30 sections).
 - **Why:** filters must work across shops without forcing vendors into the Admin's words (D32); a buyer on
   mobile data should load small photos; nothing an order points at may vanish; "best practices, best user
   experience". Limits follow Shopify (3 options), Etsy (20 sections, here 30) and Jumia (8+ photos, 500 px).
@@ -537,8 +538,8 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
     money and payouts, riders, the business (papers, team, payout numbers), each shop (look, delivery, sections),
     notifications and profile. Kheengz's own back office (reviews, settings) stays on the web for now.
   - **Offline first**: the app keeps the shop's own data on the phone and works without a network; what was done
-    offline is sent by itself when the network returns, and the screen always says where things stand ("All sent",
-    "3 waiting to send", "Offline since 2:10 PM").
+    offline is sent by itself when the network returns. How that shows changed on 15 Dec 2026: quietly, as in
+    WhatsApp (D50), not a sync line on every screen.
 - **Which work is offline (agreed 14 Dec 2026)**, feature by feature ([plan-mobile-app.md](plan-mobile-app.md) §2):
   reading everything, editing products and riders, and the places the shop uses (its delivery areas, the places above
   them and those used recently) **offline**; moving an order, stock changes, and **recording a sale or an order the
@@ -550,7 +551,8 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
 - **Commission on orders a shop takes itself (settled 14 Dec 2026):** an order by phone call or WhatsApp, recorded in
   the app, pays the commission like any order (D4); paid in cash or to the shop's own Mobile Money, it is owed as on
   pay on delivery (D14) and comes off the next payout or is paid by a prompt. bloodykheeng: "I think we should
-  commission them too". Walk-in counter sales keep D27: no commission (confirmed the same day: "no, they shouldn't").- **Why:** bloodykheeng, 14 Dec 2026: "that app should be professional that someone can use it fully even without
+  commission them too". Walk-in counter sales keep D27: no commission (confirmed the same day: "no, they shouldn't").
+- **Why:** bloodykheeng, 14 Dec 2026: "that app should be professional that someone can use it fully even without
   needing the web, cos in Uganda many people have no laptops", and "the app should be offline first, that's a big
   selling point". The rules come from the coding notes (`architecture/offline-first-sync-at-scale.md`,
   `ai-agents/offline-and-online-explaining-to-clients.md`) and Letshego's and MRDRS's field apps.
@@ -606,3 +608,78 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
     with "Send again" after the stock is counted; D37 (never below zero) stands.
 - **Why:** bloodykheeng, 14 Dec 2026: "pay on delivery doesn't need the network; orders made off the app, someone can
   record them too", "we should commission them too", walk-ins "no, they shouldn't".
+
+### D50. Sync is quiet, as in WhatsApp (15 Dec 2026)
+- **Decision (bloodykheeng):** the phone app sends and receives in the background without saying so. No sync bar, no
+  Sync button, no "All sent". Work not yet sent carries a **small clock** on its own item (an order's row, a product's
+  row, a photo, a line on the page), muted, never a coloured banner. Only two things earn a line under the bar: **no
+  network** ("Waiting for network", grey; the work is kept and sends by itself) and **Kheengz refusing something**
+  ("1 change was not accepted · See why", which opens the list of refusals with their reasons: open it, send again, or
+  let it go). Pull down on a list or a product to refresh by hand. Work saved while a pass runs gets one more pass at
+  once (a photo had waited for the timer). This replaces D45's "the screen always says where things stand".
+- **Why:** bloodykheeng, 15 Dec 2026: "every time the sync button is loading, that ugly; the app looks as if it is
+  unprofessional; it should be like how you see WhatsApp, it doesn't put sync everywhere, things just happen smoothly
+  and everything feels natural".
+
+### D51. Products made and changed on the phone, offline too (15 Dec 2026; delegated details)
+- **Decision:** the app adds and edits a whole product as the website does (plan-mobile-app.md step 3), in three steps
+  the person moves between freely: **Basics** (shop, name, category searched by its path, description, sections, collect
+  only), **Details** (what the category and its parents ask, required ones marked) and **Prices** (up to 3 options like
+  Size or Colour, each combination with its price, was-price, unit, stock tracked or not, reorder level, bulk prices,
+  SKU, barcode, offered or not). Leaving with changes not saved asks first.
+  - **Offline:** a new product gets its id on the phone and is saved once however often it is sent (a repeat answers
+    "Already saved."); changes are sent whole; kinds made on the phone are matched by their option values. Put on
+    sale, hide, delete a draft, remove a photo and make a photo the cover wait in order behind it. The form's lists
+    (categories with their details, units, the shops' sections and places) are kept on the phone
+    (GET app/catalogue), refreshed every 6 hours and when the form opens online.
+  - **Refused:** a refused save keeps the phone's copy with "Fix it"; a refused action (the last photo of a product on
+    sale removed) puts the product back as Kheengz has it, with the reason.
+  - **Words (bloodykheeng: "24 free sounds unprofessional", "none free, what's that"):** Available, On hand, Reserved;
+    In stock, Low stock (at or below the reorder level), Out of stock; Draft, On sale, Hidden.
+  - **Photos:** full screen on a tap (swipe between them, pinch or double-tap to zoom, drag when zoomed), made the cover
+    or removed there; while one uploads it shows how far it has got.
+  - **The Products tab** filters by status, category, section and shop, shown as chips to remove, beside the stock tabs.
+- **Why:** bloodykheeng, 15 Dec 2026: "continue with phase 3 and finish it fully and test", "I see no filters, i.e.
+  categories", "images lack maximisable or minimisable", "it's better you show the progress".
+
+### D52. Choosing a category one level at a time, the shop's own trades first; boxes say what to type (15 Dec 2026)
+- **Decision:**
+  - **The category is chosen one level at a time** (as Shopify's picker does), with search across every category:
+    at the top, "For your shop" lists the top categories of the shop's type (`ShopType::categoryRoots`: a grocery shop
+    sees Groceries and Household first), then "Other categories"; a category with more inside opens, one with nothing
+    inside is chosen. A missing one is asked for from the picker ("Not here? Ask Kheengz to add it", online).
+  - **Category and sections are told apart on the form:** Category, "Where buyers find it on Kheengz"; Sections in your
+    shop, "Your own groups, shown as the menu of your shop's page". A new section can be made from the product form
+    (online).
+  - **Groceries gained what a supermarket sells:** Dairy & eggs, Meat & fish, Bread & bakery, Sugar, tea & coffee,
+    Spices & sauces, Baby food, Soap & detergents, Toiletries.
+  - **A box's placeholder says what to type** ("Enter the product name"), never a sample name, place or number, on the
+    website and the app; rules go in the hint, and errors state the rule ("10 digits starting with 07").
+- **Why:** bloodykheeng, 15 Dec 2026, as a supermarket owner adding products: "the categories list shows toys, baby
+  toys, what do you mean by this", and "placeholders in forms don't use names of product or people ... put words like
+  enter item name".
+
+### D53. Sections inside sections, and no depth fixed in code (15 Dec 2026)
+- **Decision:**
+  - **A shop's sections sit inside each other** (Audio › Earphones › Wireless, as Oraimo and Jumia arrange theirs): a
+    name once among the sections beside it ("Clothing" under Women and under Men), Up and Down among those, a section
+    moved elsewhere with its own sections, one with sections inside removed only once they are moved out.
+  - **A section's page, filter, homepage row and menu count hold what is in the sections inside it.** The shop's menu
+    shows the top sections; a section's page shows the way back up and its own sections as chips ("All · Wireless
+    speaker · Earbuds"). A section turned off hides the sections inside it.
+  - **How deep and how many live in `config/catalogue.php`** (categories 10 deep, sections 5 deep, 300 sections a shop
+    by default), raised there or in the server's environment; screens ask the API (`can_hold_more`), never a number of
+    their own. Text columns take the default length (255); limits are validation rules.
+- **Why:** bloodykheeng, 15 Dec 2026, with Oraimo's and Jumia's pages: "what happens if someone wants to nest his
+  things, like 3 levels ... some can even go up to 4", "let us be free to raise to any we want, not hardcoding 4",
+  "same to sections, be serious, it's shops that use this system most, they need to arrange their items well", and
+  on `string('slug', 80)`: "most of these strings you don't need to limit".
+
+### D54. Restaurants and food places, with add-ons (15 Dec 2026; to be designed)
+- **Decision:** Kheengz will serve restaurants: a Restaurant shop type, a menu of dishes, add-ons with their own
+  prices ("extra cheese", "a soda with it"), opening hours and preparation time. Planned in Phase 2 (WORK-PLAN.md); the
+  details (required or optional add-ons, how many a buyer picks) are settled when it is designed.
+- **Why:** bloodykheeng, 15 Dec 2026, asked how a restaurant would add its products: "yah we can add them, the add-ons".
+- **Words kept:** On hand, Reserved, Available stay (bloodykheeng: "let's stay with On hand / Reserved / Available, but
+  the help overlays or tooltips should explain better"): each opens what it means, with the product's own numbers
+  ("24 on hand − 4 reserved = 20 available"), on the phone and the website, and the website uses the same words.

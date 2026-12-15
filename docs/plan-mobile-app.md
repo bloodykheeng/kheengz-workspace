@@ -86,11 +86,13 @@ From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-t
    orders read and moved offline. Then (14 Dec 2026, D49): sales the shop records itself (walk-ins, phone calls, WhatsApp),
    offline, with the products downloaded to the phone; tested on the phone (a walk-in, a phone order offline with a step
    on it, both reaching Kheengz).
-3. **Products and stock** offline, photos queued. Done 14 Dec 2026 (tested on the phone): the Products tab (All,
-   Running low, None free); a product's stock with Add stock (a delivery, a return), Count, Damaged and Move, sent once
-   with the phone's id and time (`stock_movements.recorded_at`, `device`); photos from the camera or gallery, made
-   smaller, waiting on the phone and sent by themselves (the photo keeps the phone's id). Still to do: adding and editing
-   a product (details, kinds, prices, price breaks) in the app.
+3. **Products and stock** offline, photos queued. **Done 15 Dec 2026** (tested on the phone, D50, D51): the Products tab
+   (All, Low stock, Out of stock; filters by status, category, section and shop; Add product); a product's stock with
+   Add stock (a delivery, a return), Count, Damaged and Move, sent once with the phone's id and time
+   (`stock_movements.recorded_at`, `device`); photos from the camera or gallery, made smaller, sent by themselves with
+   their progress, full screen with zoom, made the cover or removed; adding and editing a whole product in three steps
+   (Basics, Details, Prices with options and bulk prices), offline with the phone's id; put on sale, hide, delete a
+   draft. Sync shows quietly, as in WhatsApp (D50).
 4. **Money, riders, the business and shops.**
 5. **Counter sales** (Phase 1 step 7) offline.
 5b. **The marketplace for buyers (D46):** home, categories, search, shops in their own look, products, cart, Buy now,

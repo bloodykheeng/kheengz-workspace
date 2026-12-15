@@ -9,7 +9,7 @@ Phases build in dependency order. Decisions are in [docs/decisions.md](docs/deci
 | --- | --- | --- |
 | **0. Foundation** | Workspace; Laravel 13 API and Next.js 16 app from the official installers; core packages installed and published; GiftNest foundation copied (ULIDs, audit trail, enums, serial counters, OTP, queues, Reverb, roles, dashboard shell, standard table, e2e) | done (15 Nov 2026) |
 | **1. MVP** | Shop types, brand, homepage sections and `<shop>.kheengz.com` (D19); product video and TikTok links (D20); share sheet, link previews, status cards, QR posters, source-tagged links (D21); shop profile and brand tokens; vendors with their payout number or bank account; categories; products, variants, photos; stock per location; storefront (home, category, search, product, cart, Buy now, one-page checkout); MarzPay and OlyCash (buyer picks) + pay on delivery; order tracking by phone; orders split per vendor; vendor delivery areas and riders; instant payouts with fees taken from the vendor's share (D22); what vendors owe from pay on delivery, and hiding unpaid shops (D14); SMS; admin and vendor dashboards | **in progress**: steps 1 to 6 of 7 done (14 Dec 2026); see the Phase 1 checklist |
-| **2. Grow** | Promo video maker, catalogue feeds, shoppable reels, own domains, resellers, AI listing from a photo (plan-shop-identity-and-marketing.md); coupons, reviews, wishlist, Meilisearch, vendor plans, card payments, returns, WhatsApp order button, pickup points | |
+| **2. Grow** | Promo video maker, catalogue feeds, shoppable reels, own domains, resellers, AI listing from a photo (plan-shop-identity-and-marketing.md); coupons, reviews, wishlist, Meilisearch, vendor plans, card payments, returns, WhatsApp order button, pickup points; **restaurants and food places** (D54: a Restaurant shop type, a menu of dishes, add-ons with their own prices such as "extra cheese", opening hours and preparation time) | |
 | **3. Mobile and scale** | Expo app (buyer, then vendor); hosted multi-shop (tenancy); suppliers and purchase orders; same product from several vendors | |
 
 ## Phase 0 checklist
@@ -116,4 +116,5 @@ Each step ships with its screens, tests and docs before the next starts.
 
 ## Still to settle (bloodykheeng)
 
-Nothing open. Everything is in `docs/decisions.md` (D1-D44).
+Restaurants (D54): how add-ons are chosen (required or optional, how many), and whether they come before or after
+counter sales. Everything else is in `docs/decisions.md` (D1-D54).
