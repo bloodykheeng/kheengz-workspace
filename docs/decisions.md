@@ -564,6 +564,9 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
   TikTok still open the website, and open the app where it is installed (app links, later).
 - **Offline for buyers:** browsing what was seen keeps working; placing an order and paying need the network (D45's
   online only), said plainly.
+- **Built (15 Dec 2026, first version):** the app opens on the marketplace (tabs Home, Categories, Cart, Orders,
+  Account), or on the shop side when its signed-in person was last there; My shop and Shop on Kheengz switch sides. The
+  buyer's cart, orders and details are kept in their own file on the phone, apart from the shop's data.
 - **Why:** bloodykheeng, 14 Dec 2026: "the buyers now, where do they log in in the app to place orders? ... the whole
   marketplace as it is in web needs to be there on phone too". One app because people find and install one, a shop
   owner also buys, and the account and phone code are shared; Jumia-style separate seller apps split the audience.
@@ -579,6 +582,11 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
 - **Why:** bloodykheeng, 14 Dec 2026: "allow one to shop or buy without needing to log in or create an account, as long
   as we can get their phone or email; we need to make people's lives easy and smooth, this is 2026, no need of
   suffering; in future in case they create an account they can still see all their orders under that account".
+- **Built (15 Dec 2026), the website and the API, then the app:** checkout asks for the phone in a box (a browser that
+  confirmed a phone before keeps using it). The order is placed for that phone; the device keeps the order's key (the
+  `checkout_id` it made, never shown anywhere), sends it as `X-Order-Key`, and with it follows, pays and cancels that
+  order only. "My orders" lists the orders placed on this phone, and offers the code to see every order of a number.
+  An order placed without a code changes nothing a buyer who confirmed that phone saved (name, email, places).
 
 ### D48. The brand line: "Shop like a king. Be served like a queen." (14 Dec 2026)
 - **Decision (bloodykheeng's choice of the lines proposed):** Kheengz (said like "kings"), in royal green and gold

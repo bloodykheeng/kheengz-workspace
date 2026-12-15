@@ -97,6 +97,15 @@ From the coding notes' three buckets (`ai-agents/offline-and-online-explaining-t
 5. **Counter sales** (Phase 1 step 7) offline.
 5b. **The marketplace for buyers (D46):** home, categories, search, shops in their own look, products, cart, Buy now,
    checkout with the phone code, My orders, Track; the app opens here, Sell on Kheengz / My shop lead to the shop side.
+   **First version done 15 Dec 2026** (tested on the emulator, end to end): tabs Home, Categories, Cart, Orders,
+   Account (`src/app/(market)/`, `src/market/`); a shop in its colour with its top sections, a section with its trail and
+   the sections inside (D53), products with photos full screen, options, stock, Add to cart and Buy now; checkout with
+   **no code** (D47: name and phone, place search, each shop's delivery or collection and payment from the quote, Mobile
+   Money with the test approve / decline); the order page (pay again, cancel, call the shop or rider); tracking; "Placed
+   on this phone" and every order of a number after a code. Pages seen open offline (kept copy, said once); the cart,
+   orders placed here and the buyer's details live in `market.db`, never wiped by a shop sign-out. The app reopens on the
+   side last used; signing in goes to the shop side; **Shop on Kheengz** (More) comes back. Still to add: a category's
+   filters, sort, shop search, saved places from a confirmed phone.
 6. **Development build:** SQLCipher, push alerts, barcode scanning, **Continue with Google** (needs
    bloodykheeng's EAS login).
 

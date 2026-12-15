@@ -113,6 +113,10 @@ Each step ships with its screens, tests and docs before the next starts.
       started (`kheengz-mobile`, React Native with Expo, D9): sign in, the shop's orders and moving them on. Tests:
       205 Pest (SQLite and MySQL), e2e on a production build.
 - [ ] **7. Counter sales**; SMS; product video and TikTok links
+      Counter sales done (15 Dec 2026): the phone records walk-ins, phone calls and WhatsApp offline (D49), and the
+      website's Orders page has **Record a sale** (`/dashboard/orders/record`, the same API, products searched with
+      their stock); a sale paid there and then is marked paid (it was silently left unpaid before). Next: SMS, then
+      product video and TikTok links.
 
 ## Still to settle (bloodykheeng)
 
