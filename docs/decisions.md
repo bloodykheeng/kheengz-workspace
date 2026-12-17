@@ -691,3 +691,19 @@ detail lives. Once settled, a point is closed unless bloodykheeng reopens it.
 - **Words kept:** On hand, Reserved, Available stay (bloodykheeng: "let's stay with On hand / Reserved / Available, but
   the help overlays or tooltips should explain better"): each opens what it means, with the product's own numbers
   ("24 on hand − 4 reserved = 20 available"), on the phone and the website, and the website uses the same words.
+
+### D55. The business's zone comes from the server; the apps write none (17 Dec 2026; from MRDRS's note)
+- **Decision:**
+  - **One zone for now, the server's setting** (`BUSINESS_TIMEZONE`, Kampala), sent as `business_timezone` in the
+    sign-in, confirmed-email, profile and app-status answers. The website and the phone app work out "today", the
+    week, the month and the year on it; the phone keeps it for offline starts. No zone or offset is written in either
+    app; a missing or unknown zone falls back to the device's own clock (never a fixed `+3`).
+  - **When a shop opens on another clock** (Kigali is UTC+2; Nairobi and Dar es Salaam share Kampala's), the zone
+    moves onto the vendor (or shop) and those answers send that one, with `ReportScope` reading the vendor's days.
+    Server-only: the apps already take whatever zone they are sent. Not built before such a vendor exists.
+  - **Day ends stay inclusive** (`23:59:59`), held by a test: no column keeps fractions of a second, so it equals
+    half-open today; half-open the day one does (kheengz-laravel `docs/timezone-handling.md` "Day bounds").
+- **Why:** MRDRS's note of 16 Dec 2026 (coding-notes `project-inbox/kheengz/done/`), checked against this code: the
+  phone and the website each had `"Africa/Kampala"` written in, the phone a fixed UTC+3 fallback, and D40's places
+  already plan for shops in Kenya and beyond. The owner's rule (coding-notes `dates-and-timezones-with-an-ai-agent.md`
+  §1): the business's zone for what it counts, from the server, never a fixed offset in code.
